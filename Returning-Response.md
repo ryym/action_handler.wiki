@@ -1,3 +1,5 @@
+[page_action_handler_equip]: https://github.com/ryym/action_handler/wiki/ActionHandler::Equip
+
 Handler's action method can return three types of value:
 
 - nil
@@ -24,12 +26,16 @@ def create(user_params)
 end
 ```
 
+`ActionHandler::Call` is used to represent other type of responses such as redirection.
+See [ActionHandler::Equip][page_action_handler_equip] page for details.
+
 ## Pass values to view
 
 Unlike Rails controllers, you cannot use instance variables to pass values to a view.
 
 ```ruby
 # This does NOT work in handlers.
+# View cannot see `@user`.
 def show(id)
   @user = User.find(id)
 end
@@ -55,10 +61,8 @@ end
 <%= render "user_detail", user: user %>
 ```
 
-This restriction is intentional to enforce you to construct a handling process simply by input (arguments) and output (returned value).
-
-Now you can test your action methods by providing some inputs and comparing its response with the expected value. So easy.
+This restriction is intentional to enforce you to construct a handling process simply by input (arguments) and output (returned value). If you do so, you can test your action methods by providing some inputs and comparing its response with the expected value. So easy.
 
 ## Use `ActionHandler::Equip` utility
 
-You can use some useful helpers like `render` and `redirect_to` by including `ActionHandler::Equip` in your handlers.
+You can use some useful helpers like `render` and `redirect_to` by including `ActionHandler::Equip` in your handlers. See [ActionHandler::Equip][page_action_handler_equip] for details.
