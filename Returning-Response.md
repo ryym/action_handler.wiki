@@ -2,11 +2,9 @@
 
 Handler's action method can return three types of value:
 
-- nil
 - Hash object
+- nil
 - `ActionHandler::Call`
-
-If you return a nil, Rails renders a corresponding view with no data, as usual.
 
 If you returns a hash, it will be passed to the controller's `render`.
 So this will be a most basic return value of handler methods.
@@ -25,6 +23,9 @@ def create(user_params)
    }
 end
 ```
+
+If you return a nil, Rails renders a corresponding view.
+Note that you cannot pass data to a view in this case. See the next section for details.
 
 `ActionHandler::Call` is used to represent other type of responses such as redirection.
 See [ActionHandler::Equip][page_action_handler_equip] page for details.
