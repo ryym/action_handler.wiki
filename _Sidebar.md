@@ -2,7 +2,7 @@
 
 - [README](https://github.com/ryym/action_handler)
 
-## Pages
+## Guides
 
 - [Arguments Injection](Arguments-Injection)
 - [Returning Response](Returning-Response)
