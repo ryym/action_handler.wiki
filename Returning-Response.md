@@ -1,0 +1,64 @@
+Handler's action method can return three types of value:
+
+- nil
+- Hash object
+- `ActionHandler::Call`
+
+If you return a nil, Rails renders a corresponding view with no data, as usual.
+
+If you returns a hash, it will be passed to the controller's `render`.
+So this will be a most basic return value of handler methods.
+
+```ruby
+def create(user_params)
+   user = User.new(user_params)
+
+   if user.save
+     return { json: { ok: true, user: user } }
+   end
+
+   {
+     status: :unprocessable_entity,
+     json: { ok: false, errors: user.errors.full_messages },
+   }
+end
+```
+
+## Pass values to view
+
+Unlike Rails controllers, you cannot use instance variables to pass values to a view.
+
+```ruby
+# This does NOT work in handlers.
+def show(id)
+  @user = User.find(id)
+end
+```
+
+Instead, you always need to return a hash with `locals` object for that purpose.
+
+
+```ruby
+class UsersHandler
+  def show(id)
+    user = User.find(id)
+    { locals: { user: user } }
+  end
+end
+```
+
+```erb
+<%# views/users/show %>
+
+<h1><%= user.name %></h1>
+
+<%= render "user_detail", user: user %>
+```
+
+This restriction is intentional to enforce you to construct a handling process simply by input (arguments) and output (returned value).
+
+Now you can test your action methods by providing some inputs and comparing its response with the expected value. So easy.
+
+## Use `ActionHandler::Equip` utility
+
+You can use some useful helpers like `render` and `redirect_to` by including `ActionHandler::Equip` in your handlers.
