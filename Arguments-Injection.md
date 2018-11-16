@@ -90,10 +90,10 @@ args_params user: %i[id name age]
 
 ### Define arguments supplier class
 
-You can define an arguments supplier class.
+Another way to define custom arguments is creating an arguments supplier class.
 This is useful when you want to use same arguments in multiple handlers.
 
-In a class, you define arguments as methods that take an controller instance.
+In a class, you define arguments as methods that take a controller instance.
 
 ```ruby
 class SessionArgs
