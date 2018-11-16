@@ -24,7 +24,7 @@ def create(user_params)
 end
 ```
 
-If you return a nil, Rails renders a corresponding view.
+If you return a nil, Rails just renders a corresponding view.
 Note that you cannot pass data to a view in this case. See the next section for details.
 
 `ActionHandler::Call` is used to represent other type of responses such as redirection.
