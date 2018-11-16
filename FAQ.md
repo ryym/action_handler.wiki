@@ -26,3 +26,7 @@ end
 
 A big downside of this pattern is that Rails cannot autoload handlers because this violates [Rails autoloading constants rule](https://guides.rubyonrails.org/autoloading_and_reloading_constants.html).
 To autoload the handler, you need to reference `UsersController` or use `ActionHandler.autoload_handlers_from_controller_file`.
+
+### Unit tests for handlers replace E2E/integration tests?
+
+Of course not. Integration tests check various components interaction and whole workflows, while handler tests confirm handlers work as expected in detail.
