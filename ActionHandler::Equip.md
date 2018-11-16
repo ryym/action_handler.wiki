@@ -48,9 +48,9 @@ but this is just a value so you can test it as well.
 def create(user_params)
   user = User.new(user_params)
   if user.save
-    render locals: { user: user }
+    redirect_to urls.users_path, notice: 'Welcome!'
   else
-    redirect_to urls.new_user_path, alert: 'error!'
+    render action: :new, locals: { user: user }
   end
 end
 ```
@@ -58,10 +58,10 @@ end
 Test case:
 
 ```ruby
-it 'redirects when validation failed' do
+it 'redirects after user created' do
   handler = UsersHandler.new
-  res = handler.create(invalid_user_params)
-  expected_res = ActionHandler::Call.new(:redirect_to, [urls.new_user_path, { alert: 'error!' }])
+  res = handler.create(valid_user_params)
+  expected_res = ActionHandler::Call.new(:redirect_to, [urls.users_path, { notice: 'Welcome!' }])
   expect(res).to eq(expected_res)
 end
 ```
