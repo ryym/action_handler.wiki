@@ -9,6 +9,7 @@ end
 ```
 
 ActionHandler automatically finds and provides desired values by matching their name.
+Keyword arguments are also supported.
 
 This feature is heavily inspired by **[ActionArgs][github_action_args]**.
 
