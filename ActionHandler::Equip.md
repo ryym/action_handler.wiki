@@ -70,34 +70,6 @@ Other controller methods for response like `send_data` and `send_file` will be s
 
 ## Other utilities
 
-### `as_controller`
-
-You can use this to configure a controller inside of a handler.
-
-```ruby
-class FooHandler
-  include ActionHandler::Equip
-
-  # This block is evaluated in the controller context.
-  as_controller do
-    p self
-    #=> FooController
-
-    before_action do
-      Rails.logger.info("parameters: #{params}")
-    end
-  end
-
-  def index(params)
-    # ...
-  end
-end
-
-class FooController < ApplicationController
-  use_handler { FooHandler.new }
-end
-```
-
 ### `action_methods`
 
 You can use this to specify action methods explicitly.
